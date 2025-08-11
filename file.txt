@@ -1,0 +1,12 @@
+Learning Objectives
+Understanding file descriptors and how they work in Unix-like systems.
+Using the read() system call effectively.
+Managing buffers and partial reads.
+Preserving data between function calls using static variables.
+Handling memory management in C (malloc, free).
+Function Prototype
+char *get_next_line(int fd);
+Parameters:
+
+fd: File descriptor of the file to read from.
+Return value:
