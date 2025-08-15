@@ -6,7 +6,7 @@
 /*   By: mal-sair <mal-sair@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/11 18:24:59 by mal-sair          #+#    #+#             */
-/*   Updated: 2025/08/11 20:22:07 by mal-sair         ###   ########.fr       */
+/*   Updated: 2025/08/15 21:53:41 by mal-sair         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # include <fcntl.h>
 # include <stdlib.h>
 # include <unistd.h>
+# include <stdio.h> // DEV only 
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 42

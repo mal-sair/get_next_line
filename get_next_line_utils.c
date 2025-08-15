@@ -6,7 +6,7 @@
 /*   By: mal-sair <mal-sair@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/11 18:28:48 by mal-sair          #+#    #+#             */
-/*   Updated: 2025/08/11 20:19:34 by mal-sair         ###   ########.fr       */
+/*   Updated: 2025/08/15 21:01:11 by mal-sair         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ size_t	ft_strlen(const char *s)
 	}
 	return (len);
 }
+
 char	*ft_strdup(const char *src)
 {
 	size_t	i;
@@ -45,6 +46,8 @@ char	*ft_strdup(const char *src)
 	dest[i] = '\0';
 	return (dest);
 }
+
+
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
 	char	*res;
@@ -71,8 +74,6 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	res[i] = '\0';
 	return (res);
 }
-
-
 
 char	*ft_strjoin(char const *s1, char const *s2)
 {
@@ -101,8 +102,6 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	result[i] = '\0';
 	return (result);
 }
-
-
 
 char	*ft_strchr(const char *s, int c)
 {

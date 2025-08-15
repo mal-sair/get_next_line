@@ -6,7 +6,7 @@
 #    By: mal-sair <mal-sair@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/10 16:28:59 by mal-sair          #+#    #+#              #
-#    Updated: 2025/08/11 19:45:48 by mal-sair         ###   ########.fr        #
+#    Updated: 2025/08/15 21:34:07 by mal-sair         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,7 +16,7 @@
 
 # Compiler and flags
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -D BUFFER_SIZE=42
 
 # Colors
 GREEN = \033[0;32m
@@ -30,8 +30,16 @@ NC = \033[0m
 # Source files
 SRCS = get_next_line.c \
 	   get_next_line_utils.c
+
+BONUS_SRCS = get_next_line_bonus.c \
+			 get_next_line_utils_bonus.c
+
 # Object files
 OBJS = $(SRCS:.c=.o)
+BONUS_OBJS = $(BONUS_SRCS:.c=.o)
+
+# Header files
+HEADERS = get_next_line.h
 
 # Output name (just for object files)
 NAME = get_next_line
@@ -40,6 +48,10 @@ NAME = get_next_line
 all: $(OBJS)
 	@echo "$(GREEN)✅ Mahermaker: Object files compiled successfully!$(NC)"
 
+# Bonus rule
+bonus: $(BONUS_OBJS)
+	@echo "$(GREEN)✅ Mahermaker: Bonus object files compiled successfully!$(NC)"
+
 # Create test executable (optional)
 test: $(OBJS)
 	@echo "$(BLUE)🔗 Mahermaker: Creating test executable...$(NC)"
@@ -47,14 +59,14 @@ test: $(OBJS)
 	@echo "$(GREEN)✅ Mahermaker: Test executable created!$(NC)"
 
 # Rule to compile .c files into .o files
-%.o: %.c
+%.o: %.c $(HEADERS)
 	@echo "$(YELLOW)🔨 Compiling $<...$(NC)"
 	$(CC) $(CFLAGS) -c $< -o $@
 
 # Clean up object files
 clean:
 	@echo "$(YELLOW)🧹 Mahermaker: Cleaning object files...$(NC)"
-	rm -f $(OBJS)
+	rm -f $(OBJS) $(BONUS_OBJS)
 	@echo "$(GREEN)✅ Mahermaker: Object files cleaned!$(NC)"
 
 # Clean up everything
@@ -67,4 +79,4 @@ fclean: clean
 re: fclean all
 	@echo "$(GREEN)🔄 Mahermaker: Rebuild completed!$(NC)"
 
-.PHONY: all test clean fclean re
+.PHONY: all bonus test clean fclean re
