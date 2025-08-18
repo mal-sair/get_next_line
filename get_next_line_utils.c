@@ -6,7 +6,7 @@
 /*   By: mal-sair <mal-sair@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/11 18:28:48 by mal-sair          #+#    #+#             */
-/*   Updated: 2025/08/15 21:01:11 by mal-sair         ###   ########.fr       */
+/*   Updated: 2025/08/18 21:29:24 by mal-sair         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,8 @@ char	*ft_strdup(const char *src)
 	size_t	n;
 	char	*dest;
 
+	if (!src)
+		return (NULL);
 	n = ft_strlen(src);
 	dest = (char *)malloc(n + 1);
 	if (!dest)
@@ -46,7 +48,6 @@ char	*ft_strdup(const char *src)
 	dest[i] = '\0';
 	return (dest);
 }
-
 
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
@@ -83,8 +84,12 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	size_t	i;
 	size_t	j;
 
-	if (!s1 || !s2)
+	if (!s1 && !s2)
 		return (NULL);
+	if (!s1)
+		return (ft_strdup(s2));
+	if (!s2)
+		return (ft_strdup(s1));
 	len1 = ft_strlen(s1);
 	len2 = ft_strlen(s2);
 	result = (char *)malloc(sizeof(char) * (len1 + len2 + 1));
@@ -107,6 +112,8 @@ char	*ft_strchr(const char *s, int c)
 {
 	char	*ptr;
 
+	if (!s)
+		return (NULL);
 	ptr = (char *)s;
 	while (*ptr != '\0')
 	{
@@ -120,5 +127,5 @@ char	*ft_strchr(const char *s, int c)
 	{
 		return (ptr);
 	}
-	return (0);
+	return (NULL);
 }

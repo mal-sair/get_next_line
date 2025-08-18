@@ -6,7 +6,7 @@
 #    By: mal-sair <mal-sair@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/10 16:28:59 by mal-sair          #+#    #+#              #
-#    Updated: 2025/08/15 21:34:07 by mal-sair         ###   ########.fr        #
+#    Updated: 2025/08/18 20:01:26 by mal-sair         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -31,12 +31,12 @@ NC = \033[0m
 SRCS = get_next_line.c \
 	   get_next_line_utils.c
 
-BONUS_SRCS = get_next_line_bonus.c \
-			 get_next_line_utils_bonus.c
+# BONUS_SRCS = get_next_line_bonus.c \
+# 			 get_next_line_utils_bonus.c
 
 # Object files
 OBJS = $(SRCS:.c=.o)
-BONUS_OBJS = $(BONUS_SRCS:.c=.o)
+# BONUS_OBJS = $(BONUS_SRCS:.c=.o)
 
 # Header files
 HEADERS = get_next_line.h
@@ -48,9 +48,9 @@ NAME = get_next_line
 all: $(OBJS)
 	@echo "$(GREEN)✅ Mahermaker: Object files compiled successfully!$(NC)"
 
-# Bonus rule
-bonus: $(BONUS_OBJS)
-	@echo "$(GREEN)✅ Mahermaker: Bonus object files compiled successfully!$(NC)"
+# # Bonus rule
+# bonus: $(BONUS_OBJS)
+# 	@echo "$(GREEN)✅ Mahermaker: Bonus object files compiled successfully!$(NC)"
 
 # Create test executable (optional)
 test: $(OBJS)
