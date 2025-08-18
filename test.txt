@@ -1,16 +1,6 @@
-A
-This is a short line.
-Here is a medium-length line of text for variety.
-Sometimes, a line can be quite long, spanning many words and making it more interesting to look at in a simple text file.
-Tiny.
-Some lines may have odd spacing     like this one.
-1234567890
-Here’s another one with punctuation!?!?!
-Words here.
-A very long line could be something like this where we just keep adding bits and pieces so that it becomes almost like a paragraph, without quite forming coherent thoughts but emphasizing variety in size.
-Shorty.
-1 2 3
-Minimal
-Roses are red, violets are blue, this line is rhyming, just for you.
-Single word.
-And finally, a closing line.
+Line 1
+Line 2 with some text
+Line 3
+
+Line 5 after empty line
+Final line without newline
