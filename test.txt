@@ -1,6 +1,0 @@
-Line 1
-Line 2 with some text
-Line 3
-
-Line 5 after empty line
-Final line without newline
