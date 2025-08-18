@@ -6,7 +6,7 @@
 /*   By: mal-sair <mal-sair@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/11 18:24:59 by mal-sair          #+#    #+#             */
-/*   Updated: 2025/08/18 20:55:21 by mal-sair         ###   ########.fr       */
+/*   Updated: 2025/08/18 22:23:12 by mal-sair         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,12 +18,9 @@
 # include <unistd.h>
 
 # ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 42
+#  define BUFFER_SIZE 10
 # endif
 
-# ifndef LINE_MAX
-#  define LINE_MAX 4096
-# endif
 
 char	*get_next_line(int fd);
 

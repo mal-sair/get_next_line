@@ -6,7 +6,7 @@
 /*   By: mal-sair <mal-sair@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/11 18:28:48 by mal-sair          #+#    #+#             */
-/*   Updated: 2025/08/18 21:29:24 by mal-sair         ###   ########.fr       */
+/*   Updated: 2025/08/18 21:45:12 by mal-sair         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,12 +95,9 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	result = (char *)malloc(sizeof(char) * (len1 + len2 + 1));
 	if (!result)
 		return (NULL);
-	i = 0;
-	while (i < len1)
-	{
+	i = -1;
+	while (++i < len1)
 		result[i] = s1[i];
-		i++;
-	}
 	j = 0;
 	while (j < len2)
 		result[i++] = s2[j++];

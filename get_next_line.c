@@ -6,7 +6,7 @@
 /*   By: mal-sair <mal-sair@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/11 20:03:35 by mal-sair          #+#    #+#             */
-/*   Updated: 2025/08/18 21:28:10 by mal-sair         ###   ########.fr       */
+/*   Updated: 2025/08/18 21:50:55 by mal-sair         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,23 +115,19 @@ char	*get_next_line(int fd)
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	stash = read_until_newline(fd, stash);
-	if (!stash || ft_strlen(stash) == 0)
+	if (!stash || !*stash)
 	{
 		if (stash)
-		{
 			free(stash);
-			stash = NULL;
-		}
+		stash = NULL;
 		return (NULL);
 	}
 	line = extract_line(stash);
 	if (!line)
 	{
 		if (stash)
-		{
 			free(stash);
-			stash = NULL;
-		}
+		stash = NULL;
 		return (NULL);
 	}
 	stash = update_stash(stash);
