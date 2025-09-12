@@ -6,130 +6,101 @@
 /*   By: mal-sair <mal-sair@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/11 20:03:35 by mal-sair          #+#    #+#             */
-/*   Updated: 2025/08/18 21:50:55 by mal-sair         ###   ########.fr       */
+/*   Updated: 2025/09/12 12:58:14 by mal-sair         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-char	*extract_line(char *stash)
+static char	*ft_extract_line(char *buffer, int *pos)
 {
 	char	*line;
-	char	*newline_pos;
+	int		i;
 	int		line_len;
 
-	if (!stash)
+	if (!buffer[*pos])
 		return (NULL);
-	newline_pos = ft_strchr(stash, '\n');
-	if (newline_pos)
-		line_len = newline_pos - stash + 1;
-	else
-		line_len = ft_strlen(stash);
-	line = ft_substr(stash, 0, line_len);
+	line_len = 0;
+	while (buffer[*pos + line_len] && buffer[*pos + line_len] != '\n')
+		line_len++;
+	if (buffer[*pos + line_len] == '\n')
+		line_len++;
+	line = malloc(sizeof(char) * (line_len + 1));
+	if (!line)
+		return (NULL);
+	i = 0;
+	while (i < line_len)
+	{
+		line[i] = buffer[*pos + i];
+		i++;
+	}
+	line[i] = '\0';
+	*pos += line_len;
 	return (line);
 }
 
-char	*update_stash(char *stash)
+static void	ft_shift_buffer(char *buffer, int *pos, int *size)
 {
-	char	*new_stash;
-	char	*newline_pos;
-	int		start_pos;
+	int	i;
 
-	if (!stash)
-		return (NULL);
-	newline_pos = ft_strchr(stash, '\n');
-	if (!newline_pos)
+	i = 0;
+	while (*pos + i < *size)
 	{
-		free(stash);
-		return (NULL);
+		buffer[i] = buffer[*pos + i];
+		i++;
 	}
-	start_pos = newline_pos - stash + 1;
-	if (stash[start_pos] == '\0')
-	{
-		free(stash);
-		return (NULL);
-	}
-	new_stash = ft_substr(stash, start_pos, ft_strlen(stash) - start_pos);
-	free(stash);
-	return (new_stash);
+	*size = i;
+	*pos = 0;
+	buffer[*size] = '\0';
 }
 
-char	*read_and_join(int fd, char *stash)
+static int	ft_find_newline(char *buffer, int pos, int size)
 {
-	char	*buf;
-	char	*temp;
-	int		bytes;
-
-	buf = malloc(BUFFER_SIZE + 1);
-	if (!buf)
-		return (NULL);
-	bytes = read(fd, buf, BUFFER_SIZE);
-	if (bytes == -1)
+	while (pos < size)
 	{
-		free(buf);
-		return (NULL);
+		if (buffer[pos] == '\n')
+			return (1);
+		pos++;
 	}
-	if (bytes == 0)
-	{
-		free(buf);
-		return (stash);
-	}
-	buf[bytes] = '\0';
-	if (stash)
-		temp = ft_strjoin(stash, buf);
-	else
-		temp = ft_strdup(buf);
-	free(buf);
-	return (temp);
+	return (0);
 }
 
-char	*read_until_newline(int fd, char *stash)
+static int	ft_read_to_buffer(int fd, char *buffer, int *size)
 {
-	char	*temp_stash;
+	int	bytes_read;
+	int	read_size;
 
-	while (!stash || !ft_strchr(stash, '\n'))
-	{
-		temp_stash = read_and_join(fd, stash);
-		if (!temp_stash)
-		{
-			if (stash)
-			{
-				free(stash);
-				stash = NULL;
-			}
-			return (NULL);
-		}
-		if (temp_stash == stash)
-			break ;
-		free(stash);
-		stash = temp_stash;
-	}
-	return (stash);
+	if (*size >= STATIC_BUFFER_SIZE - 1)
+		return (0);
+	read_size = BUFFER_SIZE;
+	if (*size + read_size >= STATIC_BUFFER_SIZE)
+		read_size = STATIC_BUFFER_SIZE - *size - 1;
+	bytes_read = read(fd, buffer + *size, read_size);
+	if (bytes_read <= 0)
+		return (bytes_read);
+	*size += bytes_read;
+	buffer[*size] = '\0';
+	return (bytes_read);
 }
 
 char	*get_next_line(int fd)
 {
-	static char	*stash;
+	static char	g_buffer[STATIC_BUFFER_SIZE];
+	static int	g_buffer_pos;
+	static int	g_buffer_size;
 	char		*line;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	stash = read_until_newline(fd, stash);
-	if (!stash || !*stash)
+	while (!ft_find_newline(g_buffer, g_buffer_pos, g_buffer_size))
 	{
-		if (stash)
-			free(stash);
-		stash = NULL;
-		return (NULL);
+		if (g_buffer_pos > 0)
+			ft_shift_buffer(g_buffer, &g_buffer_pos, &g_buffer_size);
+		if (ft_read_to_buffer(fd, g_buffer, &g_buffer_size) <= 0)
+			break ;
 	}
-	line = extract_line(stash);
-	if (!line)
-	{
-		if (stash)
-			free(stash);
-		stash = NULL;
+	if (g_buffer_pos >= g_buffer_size && g_buffer_size == 0)
 		return (NULL);
-	}
-	stash = update_stash(stash);
+	line = ft_extract_line(g_buffer, &g_buffer_pos);
 	return (line);
 }
